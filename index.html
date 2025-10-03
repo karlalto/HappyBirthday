@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear My Love ❤️</title>
+<style>
+body {
+  font-family: 'Georgia', serif;
+  background-color: #ffe6f2;
+  color: #333;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.background-sticker {
+  position: absolute;
+  font-size: 50px;
+  opacity: 0.2;
+  animation: floatSticker 10s linear infinite;
+}
+
+@keyframes floatSticker {
+  0% { transform: translateY(0) scale(1); opacity: 0.2; }
+  100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+}
+
+@keyframes floatBirthday {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-800px) scale(1.2); opacity: 1; }
+}
+
+.birthday-emoji {
+  position: absolute;
+  font-size: 40px;
+  animation: floatBirthday 8s linear infinite;
+  opacity: 1;
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 24px;
+  animation: float 6s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+}
+
+.page {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  font-size: 18px;
+  line-height: 2; 
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+  max-width: 90%;
+  width: 360px; 
+  min-height: 380px;
+  z-index: 1;
+  position: relative;
+  background: white;
+}
+
+.page.active {
+  display: block;
+  opacity: 1;
+}
+
+h1 { 
+  font-size: 28px; 
+  margin-bottom: 20px;
+  color: #e60073;
+}
+
+p {
+  font-size: 18px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+button {
+  background-color: #ff4d94;
+  color: white;
+  border: none;
+  padding: 15px;
+  margin: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+button:hover { background-color: #e60073; }
+
+button:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+}
+
+.gif-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  animation: heartbeat 1s infinite;
+}
+.gif-btn img { max-width: 100%; border-radius: 12px; }
+
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  25%, 60% { transform: scale(1.1); }
+}
+
+#nextBtn {
+  display: block;
+  margin: 20px auto 0 auto;
+}
+
+#page2 {
+  background: linear-gradient(135deg, #fff8e1 0%, #fef6d7 100%);
+  border: 2px solid #e6c9a8;
+}
+
+#page3 {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+  max-width: 400px;
+  width: 90%;
+  margin: auto;
+  text-align: center;
+}
+
+#page4 {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
+  max-width: 400px;
+  width: 90%;
+  margin: auto;
+  text-align: center;
+}
+
+#page4 img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+#page4 button {
+  display: block;
+  width: 60%;
+  margin: 10px auto;
+}
+</style>
+</head>
+<body>
+
+<div id="backgroundStickers"></div>
+
+<!-- Page 1 -->
+<div id="page1" class="page active" aria-hidden="false">
+  <h1>Dear My Love ❤️</h1>
+  <button class="gif-btn" onclick="nextPage(1)">
+    <img src="https://media.tenor.com/2m4l360ccV4AAAAi/heart.gif" alt="Heart GIF">
+  </button>
+</div>
+
+<!-- Page 2 -->
+<div id="page2" class="page letter" aria-hidden="true">
+  <p id="message"></p>
+  <button id="nextBtn" onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- Page 3 -->
+<div id="page3" class="page" aria-hidden="true">
+  <p>Choose your present 🎁</p>
+  <button onclick="presentChoice(1)">Present 1 🎁</button>
+  <button id="present2Btn" onclick="presentChoice(2)" disabled>Present 2 🎁</button>
+  <div id="presentMessage" style="margin-top:20px; font-weight:bold;"></div>
+</div>
+
+<!-- Page 4 -->
+<div id="page4" class="page" aria-hidden="true">
+  <p style="font-size:20px;">Will you be my girlfriend? 😘❤️</p>
+  <img src="https://media.tenor.com/xxPgBuwmddQAAAAj/cat.gif" alt="Proposal Cat">
+  <button onclick="nextPage('yes')">Yes 😍</button>
+  <button id="noBtn" onclick="noClick()">No 💔</button>
+</div>
+
+<!-- Page 5 -->
+<div id="page5" class="page" aria-hidden="true">
+  <p id="finalMessage"></p>
+</div>
+
+<script>
+const messageText = `
+Greeting:
+
+My Dearest ❤️,
+
+Opening:
+
+I hope this letter finds you smiling. Today, I want to share my heart with you.
+
+Body:
+
+Every moment we share makes my life brighter. Your smile is my favorite melody, and your presence my greatest gift.
+You make my world more beautiful every single day.
+
+Closing:
+
+Forever yours,  
+💌 Your Love
+`;
+
+function typeMessage(targetId, text, speed = 30, callback = null) {
+  let index = 0;
+  document.getElementById(targetId).innerHTML = "";
+
+  const interval = setInterval(() => {
+    document.getElementById(targetId).innerHTML += text.charAt(index);
+    index++;
+
+    if (index >= text.length) {
+      clearInterval(interval);
+      if (callback) callback();
+    }
+  }, speed);
+}
+
+function nextPage(step) {
+  const pages = document.querySelectorAll(".page");
+  let currentIndex = Array.from(pages).findIndex(p => p.classList.contains("active"));
+
+  pages[currentIndex].classList.remove("active");
+  pages[currentIndex].setAttribute("aria-hidden", "true");
+
+  if (step === 1) {
+    document.getElementById("page2").classList.add("active");
+    document.getElementById("page2").setAttribute("aria-hidden", "false");
+
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.style.display = "none";
+
+    typeMessage("message", messageText, 30, () => {
+      nextBtn.style.display = "block";
+    });
+  } 
+  else if (step === 2) {
+    document.getElementById("page3").classList.add("active");
+    document.getElementById("page3").setAttribute("aria-hidden", "false");
+  } 
+  else if (step === "yes") {
+    document.getElementById("page5").classList.add("active");
+    document.getElementById("page5").setAttribute("aria-hidden", "false");
+    document.getElementById("finalMessage").innerHTML = `
+      <p style="font-size:20px;">Test 😘💖</p>
+      <img src="https://media1.tenor.com/m/qt2VLEY6i7QAAAAC/us-cats.gif" style="max-width:100%; border-radius:12px;">
+    `;
+  }
+}
+
+function presentChoice(presentNumber) {
+  const presentMsg = document.getElementById("presentMessage");
+  if (presentNumber === 1) {
+    presentMsg.innerHTML = `
+      <p>🎉 Happy Birthday, my love! 🎂💖</p>
+      <img src="https://media.tenor.com/bvXwJ4I19ZQAAAAi/cat-cat-meme.gif" alt="Cat Meme" style="max-width:100%; border-radius:12px;">`;
+    addBirthdayEmojis();
+
+    document.getElementById("present2Btn").disabled = false; 
+  } else if (presentNumber === 2) {
+    document.getElementById("page3").classList.remove("active");
+    document.getElementById("page3").setAttribute("aria-hidden", "true");
+
+    document.getElementById("page4").classList.add("active");
+    document.getElementById("page4").setAttribute("aria-hidden", "false");
+  }
+}
+
+function addBirthdayEmojis() {
+  const emojis = ["🎉", "🎂", "🎈", "🥳", "💖"];
+  for (let i = 0; i < 15; i++) {
+    const emoji = document.createElement("div");
+    emoji.classList.add("birthday-emoji");
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * window.innerWidth + "px";
+    emoji.style.top = Math.random() * window.innerHeight + "px";
+    emoji.style.fontSize = `${Math.random() * 30 + 20}px`;
+    document.body.appendChild(emoji);
+
+    setTimeout(() => emoji.remove(), 8000);
+  }
+}
+
+function noClick() {
+  const noBtn = document.getElementById("noBtn");
+  noBtn.style.position = "absolute";
+  noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = (20 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+function addBackgroundStickers() {
+  const stickerList = ["💖", "🌸", "✨", "🎀"];
+  for (let i = 0; i < 20; i++) {
+    const sticker = document.createElement("div");
+    sticker.classList.add("background-sticker");
+    sticker.innerText = stickerList[Math.floor(Math.random() * stickerList.length)];
+    sticker.style.left = Math.random() * window.innerWidth + "px";
+    sticker.style.top = Math.random() * window.innerHeight + "px";
+    sticker.style.fontSize = `${Math.random() * 40 + 30}px`;
+    document.body.appendChild(sticker);
+  }
+}
+
+setInterval(createHeart, 300); 
+addBackgroundStickers();
+</script>
+
+</body>
+</html>
